@@ -55,7 +55,11 @@ terra-creaciones/
 │   ├── .env.example
 │   └── package.json
 ├── backend/              # API REST opcional en Spring Boot
-├── supabase-schema.sql   # tablas, RLS, Storage y datos semilla
+├── supabase/
+│   ├── schema.sql            # tablas, RLS, Storage y datos semilla
+│   ├── colors-extra.sql      # opcional: paleta ampliada
+│   ├── featured-examples.sql # opcional: 12 destacados de ejemplo
+│   └── fix-admin-rls.sql     # opcional: corrige permisos del admin en bases viejas
 └── docker-compose.yml
 ```
 
@@ -69,7 +73,7 @@ terra-creaciones/
 
 ### 1. Preparar Supabase
 
-En el SQL Editor de tu proyecto, ejecutá el contenido de [`supabase-schema.sql`](./supabase-schema.sql). Eso crea:
+En el SQL Editor de tu proyecto, ejecutá el contenido de [`supabase/schema.sql`](./supabase/schema.sql). Eso crea:
 
 - Tablas: `categories`, `colors`, `products`, `product_features`, `product_colors`, `site_settings`.
 - Políticas RLS de lectura pública y escritura para administradores.
